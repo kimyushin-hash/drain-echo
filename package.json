@@ -1,12 +1,13 @@
 {
   "name": "drain-echo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Acoustic reflection analysis and reproducible single-path drain simulations",
   "license": "MIT",
   "private": true,
   "main": "web/signal-engine.js",
   "engines": {"node": ">=22"},
   "scripts": {
+    "test:browser": "node tests/browser.cjs",
     "demo": "node tools/demo.cjs",
     "test": "node --test web/tests/*.test.cjs tests/*.test.cjs",
     "benchmark": "node tools/benchmark.cjs"

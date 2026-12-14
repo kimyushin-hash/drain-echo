@@ -1,10 +1,22 @@
 # Drain Echo
 
-[한국어 안내](README.ko.md) · [MIT license](LICENSE)
+**[Open the interactive lab](https://kimyushin-hash.github.io/drain-echo/)** · [한국어 안내](README.ko.md) · [MIT license](LICENSE)
 
 Compare a reference recording with a later acoustic response to find **candidate distances to changed reflections** along an air-filled drain. This research prototype grew out of a 2026 Green AI competition project on residential drainage. It runs locally with Node.js and has no package dependencies.
 
-## Try it in a minute
+[![Checks](https://github.com/kimyushin-hash/drain-echo/actions/workflows/checks.yml/badge.svg)](https://github.com/kimyushin-hash/drain-echo/actions/workflows/checks.yml)
+
+## One experiment, two outcomes
+
+1. Open [two echoes at 5.25 m and 8.05 m](https://kimyushin-hash.github.io/drain-echo/#scenario=two&distance=5.25&length=14). Compare the extra reflections with the original trace.
+2. Switch to **High noise**. The engine withholds the estimate when the recording becomes unreliable.
+3. Click the distance plot or move the slider to change the injected echo. **Copy link** shares the simulation parameters. **Input JSON** saves the sample arrays for CLI use. **Save report** exports the estimates and quality flags.
+
+[![Drain Echo showing a synthetic reflection at 5.26 m](docs/lab.png)](https://kimyushin-hash.github.io/drain-echo/)
+
+The lab also works offline by opening `index.html`. **Open JSON** loads a recording into memory in the current tab. Sharing is disabled for imported records. Use **Reset** to return to simulation.
+
+## Try it in Node.js
 
 Use Node.js 22 or later. No microphone, board or account is required.
 
@@ -47,10 +59,19 @@ The engine subtracts the baseline, correlates the difference with the probe and 
 
 ## Reproducibility and limits
 
-The [independent benchmark](tools/benchmark.cjs) generates a separate sweep without using the application simulator. It tests 96 single-reflection cases (nearest candidate within 0.1 m of the injected distance) and 24 unchanged controls. It writes `benchmark-results.json` locally. The nearest-candidate test alone does not penalize extra peaks.
+The [independent benchmark](tools/benchmark.cjs) generates a separate sweep without using the application simulator. It tests 96 single-reflection cases (nearest candidate within 0.1 m of the injected distance) and 24 unchanged controls. It writes `benchmark-results.json` locally. An extra peak fails the case even when the nearest peak is correct. An inconclusive result also fails these clean fixtures. Noisy inputs are tested separately for correct abstention.
+
+Run the [browser checks](tests/browser.cjs) with Chrome installed and the optional test dependency:
+
+```sh
+npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.66.0
+npm run test:browser
+```
+
+The library, CLI and lab do not require Playwright.
 
 These are **synthetic regression checks**. Field accuracy, branch selection, defect classification, leak location and environmental savings have not been established. No private recordings, device firmware or competition documents are distributed.
 
 ## Contributing
 
-For a reproducible issue, include your Node version, a minimal synthetic fixture, expected result and actual warnings. Please omit private paths and recordings. Pull requests should include a failing regression case and pass the commands above. Useful next steps include extra-peak metrics and fixtures with timing drift.
+For a reproducible issue, include your Node version, a minimal synthetic fixture, expected result and actual warnings. Please omit private paths and recordings. Pull requests should include a failing regression case and pass the commands above. A useful first contribution is a fixture with known timing drift. See [how to contribute](CONTRIBUTING.md).

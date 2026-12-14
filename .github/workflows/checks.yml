@@ -20,3 +20,8 @@ jobs:
       - run: npm test
       - run: npm run benchmark
       - run: npm run demo
+      - name: Test lab with Chrome
+        if: matrix.node == 24
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.0
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" npm run test:browser

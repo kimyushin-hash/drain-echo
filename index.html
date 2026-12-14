@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Drain Echo | Acoustic Lab</title>
+<link rel="stylesheet" href="web/lab.css">
+<script defer src="web/signal-engine.js"></script>
+<script defer src="web/lab.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M2 16v4m6-11v18M14 2v32m6-23v14m6-18v22m6-14v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Drain Echo</div>
+<nav><button id="lang">한국어</button><a href="https://github.com/kimyushin-hash/drain-echo">GitHub ↗</a></nav></header>
+<main>
+<div class="top"><div><small id="source"></small><h1 data-ko="배관 반사파 실험실">Acoustic lab</h1></div>
+<div class="actions"><input id="file" type="file" accept=".json" hidden>
+<button id="load" data-ko="JSON 열기">Open JSON</button><button id="save" class="accent" data-ko="분석 보고서 ↓">Save report ↓</button></div></div>
+<div id="message" role="alert"></div>
+<div class="layout">
+<aside>
+<div class="row"><h2 data-ko="실험 설정">Experiment</h2><button id="reset" class="bare" data-ko="초기화">Reset</button></div>
+<fieldset id="settings">
+<legend data-ko="반사 조건">Scenario</legend>
+<div id="presets"><button data-mode="normal" data-ko="변화 없음">Unchanged</button><button data-mode="blockage" data-ko="단일 반사">One echo</button><button data-mode="two" data-ko="이중 반사">Two echoes</button><button data-mode="noisy" data-ko="강한 잡음">High noise</button></div>
+<div id="sliders"></div>
+</fieldset>
+<div class="row end"><button id="share" data-ko="조건 링크 복사">Copy link</button><button id="dataset" data-ko="입력 JSON ↓">Input JSON ↓</button></div>
+</aside>
+<article>
+<div class="row"><h2 id="status" aria-live="polite"></h2><code id="rate"></code></div>
+<div id="value"></div><div id="hint" data-ko="거리 그래프를 누르면 모의 반사 위치가 바뀝니다.">Click the distance plot to move the simulated echo.</div>
+<div class="row caption"><span data-ko="반사 강도 · 거리(m)">Response · distance (m)</span><span class="key" data-ko="검출 기준">Threshold</span></div>
+<canvas id="profile" role="img" aria-label="Reflection profile"></canvas>
+<div class="row caption"><span data-ko="녹음 파형 · 시간(ms)">Recordings · time (ms)</span><span><i data-ko="기준">Baseline</i>　<b data-ko="현재">Current</b></span></div>
+<canvas id="wave" role="img" aria-label="Baseline and current recording"></canvas>
+<div id="summary"></div><div id="warnings"></div>
+</article></div>
+<section><h2 data-ko="결과 해석">Reading the result</h2>
+<p id="explain"></p>
+<p data-ko="합성 실험은 공기로 채워진 단일 경로를 가정합니다. 거리 후보만으로 누수나 결함을 확정할 수 없습니다. 열어 본 JSON은 현재 탭에서만 처리됩니다.">The simulation assumes one air-filled path. A candidate cannot confirm a leak or defect. Imported JSON is processed in this tab only.</p>
+<a id="guide" href="https://github.com/kimyushin-hash/drain-echo#analyze-a-json-recording" data-ko="입력 형식과 검증 방법 ↗">Input format and validation ↗</a></section>
+</main></body></html>

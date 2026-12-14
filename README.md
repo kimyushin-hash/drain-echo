@@ -2,7 +2,11 @@
 
 **[Open the interactive lab](https://kimyushin-hash.github.io/drain-echo/)** · [한국어 안내](README.ko.md) · [MIT license](LICENSE)
 
-Compare a reference recording with a later acoustic response to find **candidate distances to changed reflections** along an air-filled drain. This research prototype grew out of a 2026 Green AI competition project on residential drainage. It runs locally with Node.js and has no package dependencies.
+Compare a reference recording with a later acoustic response to find **candidate distances to changed reflections** along an air-filled drain. The analysis engine runs locally with Node.js and has no package dependencies.
+
+**Award-winning project · 2026 Green AI**
+
+Our team received an award at the [KIAEBS Green AI competition](https://www.kiaebs.org/html/btchallenge.vm) for a system that uses acoustic reflections to locate potential anomalies in residential drains. Drain Echo publishes the signal analysis code and tests from that project. We added the interactive lab after the competition.
 
 [![Checks](https://github.com/kimyushin-hash/drain-echo/actions/workflows/checks.yml/badge.svg)](https://github.com/kimyushin-hash/drain-echo/actions/workflows/checks.yml)
 
